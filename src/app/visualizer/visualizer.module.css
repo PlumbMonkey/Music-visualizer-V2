@@ -1,0 +1,415 @@
+.root {
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-rows: 1fr;
+  background: radial-gradient(140% 100% at 0% 0%, #17224f 0%, #060913 52%, #020209 100%);
+}
+
+.canvasWrap {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.panel {
+  position: relative;
+  z-index: 3;
+  padding: 1rem;
+  border-left: 1px solid rgba(108, 135, 255, 0.34);
+  background: rgba(7, 10, 23, 0.96);
+  overflow-y: auto;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+
+.sliderGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* Firefly physics subsection — shown only in Firefly Nebula mode via React conditional */
+.fireflyControls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  background: rgba(92, 247, 255, 0.05);
+  border: 1px solid rgba(92, 247, 255, 0.18);
+  border-radius: 8px;
+}
+
+.fireflyControlsLabel {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(92, 247, 255, 0.7);
+}
+
+.sliderLabel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 0.2rem 0.5rem;
+  color: #d4dbf9;
+  font-size: 0.83rem;
+}
+
+.sliderLabel span:first-child { grid-column: 1; }
+.sliderLabel span:last-child  { display: none; } /* hide duplicate span */
+
+.sliderValue {
+  grid-column: 2;
+  text-align: right;
+  color: #5cf7ff;
+  font-variant-numeric: tabular-nums;
+  display: block !important;
+}
+
+.sliderLabel input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: #5cf7ff;
+  cursor: pointer;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  outline: none;
+}
+
+/* Track */
+.sliderLabel input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #5cf7ff, #5cf7ff) no-repeat left,
+              rgba(108, 135, 255, 0.28) 100%;
+  background-size: var(--track-fill, 50%) 100%, 100% 100%;
+}
+.sliderLabel input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(108, 135, 255, 0.28);
+}
+.sliderLabel input[type="range"]::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: #5cf7ff;
+}
+
+/* Thumb */
+.sliderLabel input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #5cf7ff;
+  border: 2px solid rgba(7, 10, 23, 0.9);
+  box-shadow: 0 0 6px rgba(92, 247, 255, 0.7);
+  margin-top: -5px;
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+.sliderLabel input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #5cf7ff;
+  border: 2px solid rgba(7, 10, 23, 0.9);
+  box-shadow: 0 0 6px rgba(92, 247, 255, 0.7);
+  cursor: pointer;
+}
+.sliderLabel input[type="range"]:hover::-webkit-slider-thumb,
+.sliderLabel input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 12px rgba(92, 247, 255, 0.95);
+}
+.sliderLabel input[type="range"]:focus-visible {
+  outline: none;
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.subhead {
+  margin: 0.35rem 0 1rem;
+  color: #9aa8cf;
+  font-size: 0.95rem;
+}
+
+.healthBanner {
+  border: 1px solid rgba(255, 151, 97, 0.6);
+  border-radius: 10px;
+  background: rgba(45, 20, 5, 0.68);
+  padding: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.healthBanner p {
+  margin: 0 0 0.55rem;
+  color: #ffd2b6;
+  font-size: 0.84rem;
+}
+
+.group {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(108, 135, 255, 0.2);
+}
+
+.group h2 {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.controlLabel {
+  display: grid;
+  gap: 0.35rem;
+  color: #d4dbf9;
+  font-size: 0.83rem;
+}
+
+.toggleLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #d4dbf9;
+  font-size: 0.84rem;
+}
+
+.toggleLabel input {
+  accent-color: #5cf7ff;
+}
+
+.fileLabel,
+.panel button,
+.panel select,
+.mappingList input {
+  border: 1px solid rgba(108, 135, 255, 0.44);
+  border-radius: 10px;
+  background: rgba(14, 20, 38, 0.82);
+  color: #e8edff;
+}
+
+/* Ensure dropdown options inherit the dark theme */
+.panel select option {
+  background: #0d1228;
+  color: #e8edff;
+}
+
+.panel select:focus,
+.panel button:focus-visible {
+  outline: 2px solid rgba(92, 247, 255, 0.7);
+  outline-offset: 2px;
+}
+
+.fileLabel,
+.panel button {
+  padding: 0.5rem 0.72rem;
+  font-size: 0.87rem;
+  cursor: pointer;
+}
+
+.fileLabel input {
+  display: none;
+}
+
+.panel button:hover,
+.fileLabel:hover {
+  border-color: rgba(92, 247, 255, 0.8);
+}
+
+.panel button {
+  white-space: nowrap;
+}
+
+.panel select {
+  width: 100%;
+  padding: 0.5rem;
+}
+
+.meters {
+  margin-top: 0.8rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.meters label {
+  display: inline-block;
+  min-width: 58px;
+  color: #9aa8cf;
+  text-transform: capitalize;
+  font-size: 0.8rem;
+}
+
+.meters progress {
+  width: 100%;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  border: none;
+  background: rgba(108, 135, 255, 0.18);
+}
+.meters progress::-webkit-progress-bar {
+  background: rgba(108, 135, 255, 0.18);
+  border-radius: 5px;
+}
+.meters progress::-webkit-progress-value {
+  background: linear-gradient(to right, #5cf7ff, #a78bfa);
+  border-radius: 5px;
+  transition: width 0.08s ease-out;
+}
+.meters progress::-moz-progress-bar {
+  background: linear-gradient(to right, #5cf7ff, #a78bfa);
+  border-radius: 5px;
+}
+
+.mappingList {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.mappingList label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px;
+  align-items: center;
+  gap: 0.5rem;
+  color: #d4dbf9;
+  font-size: 0.88rem;
+}
+
+.mappingList input {
+  width: 100%;
+  padding: 0.36rem 0.5rem;
+}
+
+.error {
+  margin: 0.55rem 0 0;
+  color: #ff8686;
+  font-size: 0.84rem;
+}
+
+.status {
+  margin: 0;
+  color: #8ee9f0;
+  font-size: 0.88rem;
+}
+
+.metricsGrid {
+  margin-top: 0.7rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.metricsGrid p {
+  margin: 0;
+  color: #d4dbf9;
+  font-size: 0.82rem;
+}
+
+.telemetryLine {
+  margin: 0 0 0.6rem;
+  color: #9aa8cf;
+  font-size: 0.84rem;
+}
+
+.diagnosticsPanel {
+  margin-top: 0.7rem;
+  border: 1px solid rgba(108, 135, 255, 0.3);
+  border-radius: 10px;
+  background: rgba(8, 12, 26, 0.8);
+  padding: 0.6rem;
+}
+
+.retentionRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-bottom: 0.6rem;
+}
+
+.telemetryLog {
+  max-height: 180px;
+  overflow: auto;
+  border-top: 1px solid rgba(108, 135, 255, 0.2);
+  padding-top: 0.5rem;
+}
+
+.telemetryLog p {
+  margin: 0 0 0.42rem;
+  color: #c8d5ff;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.snapshotPreview {
+  margin-top: 0.8rem;
+  border-top: 1px solid rgba(108, 135, 255, 0.2);
+  padding-top: 0.65rem;
+}
+
+.snapshotPreview p {
+  margin: 0 0 0.4rem;
+  color: #d2dcff;
+  font-size: 0.8rem;
+}
+
+.snapshotNotes {
+  margin: 0.55rem 0;
+  display: grid;
+  gap: 0.36rem;
+}
+
+.snapshotNotes p {
+  margin: 0;
+  color: #afc2ff;
+  font-size: 0.77rem;
+}
+
+.snapshotNoteInfo {
+  color: #98f2e7 !important;
+}
+
+.snapshotNoteWarn {
+  color: #ffd2a4 !important;
+}
+
+.snapshotNoteError {
+  color: #ff9b9b !important;
+}
+
+.deviceList {
+  margin: 0;
+  padding: 0 0 0 1rem;
+  color: #d4dbf9;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 980px) {
+  .root {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(54vh, 1fr) auto;
+  }
+
+  .panel {
+    border-left: 0;
+    border-top: 1px solid rgba(108, 135, 255, 0.34);
+  }
+}

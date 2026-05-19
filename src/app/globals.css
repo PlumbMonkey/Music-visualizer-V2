@@ -1,0 +1,28 @@
+:root {
+  --bg-0: #040611;
+  --bg-1: #0b1025;
+  --surface: rgba(10, 13, 26, 0.72);
+  --line: rgba(130, 161, 255, 0.28);
+  --text: #e8edff;
+  --muted: #9aa8cf;
+  --accent: #38f2ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(120% 120% at 20% 0%, #1a2a5e 0%, var(--bg-0) 48%, #02030a 100%);
+  color: var(--text);
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+}
+
+a {
+  color: inherit;
+}
